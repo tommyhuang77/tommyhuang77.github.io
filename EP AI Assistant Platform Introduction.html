@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EP AI Assistant - 企业级AI助手平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+            font-family: 'Noto Sans TC', 'Roboto', sans-serif;
+            transition: var(--transition);
+            min-width: 1200px; /* 确保宽屏布局 */
+        }
+        
+        body.english {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .container {
+            max-width: 1400px; /* 增加最大宽度以适应四个卡片 */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid var(--secondary);
+            position: relative;
+        }
+        
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-btn.active {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            color: var(--primary-dark);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .intro {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+        
+        .intro p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .features {
+            display: flex; /* 使用flex布局而不是grid */
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            justify-content: space-between;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            flex: 1; /* 每个卡片平均分配空间 */
+            min-width: 280px; /* 设置最小宽度 */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .feature-content {
+            padding: 1.5rem;
+            flex-grow: 1; /* 让内容区域填充剩余空间 */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-content p {
+            margin-bottom: 1rem;
+            flex-grow: 1; /* 段落填充空间 */
+        }
+        
+        .unique-point {
+            background-color: #f1f5f9;
+            padding: 1rem;
+            border-left: 4px solid var(--secondary);
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .tech-stack {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tech-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .tech-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+        
+        .platform-advantages {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            margin: 3rem 0;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .advantage-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+        }
+        
+        .advantage-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .advantage-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 2rem;
+            transition: var(--transition);
+        }
+        
+        .conclusion p {
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .future-roadmap {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            margin: 3rem 0;
+        }
+        
+        .roadmap-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .roadmap-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .roadmap-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 0.3rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .deployment-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 10px 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 1400px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            body {
+                min-width: 1000px;
+            }
+            
+            .feature-card {
+                min-width: 230px;
+            }
+        }
+        
+        @media (max-width: 1100px) {
+            .features {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .feature-card {
+                flex: 0 0 calc(50% - 1rem);
+                max-width: calc(50% - 1rem);
+            }
+        }
+    </style>
+</head>
+<body class="chinese">
+    <header>
+        <div class="container">
+            <div class="language-switcher">
+                <button class="lang-btn active" id="chinese-btn">中文</button>
+                <button class="lang-btn" id="english-btn">English</button>
+            </div>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h1 data-chinese="EP AI Assistant" data-english="EP AI Assistant">EP AI Assistant</h1>
+            <p class="subtitle" data-chinese="一個整合多模態 AI 功能的智慧型助理平台" data-english="An intelligent assistant platform integrating multimodal AI capabilities">一個整合多模態 AI 功能的智慧型助理平台</p>
+            
+            <div style="margin-top: 20px;">
+                <span class="deployment-badge">
+                    <i class="fas fa-globe"></i> 
+                    <span data-chinese="跨平台使用" data-english="Cross-Platform">跨平台使用</span>
+                </span>
+                <span class="deployment-badge">
+                    <i class="fas fa-bolt"></i> 
+                    <span data-chinese="全球CDN部署" data-english="Global CDN">全球CDN部署</span>
+                </span>
+                <span class="deployment-badge">
+                    <i class="fas fa-shield-alt"></i> 
+                    <span data-chinese="企业级安全" data-english="Enterprise Security">企业级安全</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <div class="intro">
+                <p><span class="highlight" data-chinese="EP AI Assistant" data-english="EP AI Assistant">EP AI Assistant</span> <span data-chinese="是一個革命性的、企業級的 AI 助理平台。它不僅僅是一個傳統的聊天機器人，而是一個能夠深刻理解、分析並處理多種格式資訊（包含文字、圖片、PDF、結構化數據、音訊）的智慧型工作夥伴。" data-english="is a revolutionary, enterprise-grade AI assistant platform. It is not just a traditional chatbot, but an intelligent work partner that can deeply understand, analyze, and process multiple formats of information (including text, images, PDFs, structured data, and audio).">是一個革命性的、企業級的 AI 助理平台。它不僅僅是一個傳統的聊天機器人，而是一個能夠深刻理解、分析並處理多種格式資訊（包含文字、圖片、PDF、結構化數據、音訊）的智慧型工作夥伴。</span></p>
+                <p data-chinese="本專案的核心目標，是打造一個具備高度彈性、支援多國語言、並且能夠處理複雜、真實世界商業情境的 AI 解決方案，旨在提升企業的資訊處理效率、數據洞察力與決策品質。" data-english="The core goal of this project is to create a highly flexible, multilingual AI solution capable of handling complex, real-world business scenarios, aiming to enhance enterprise information processing efficiency, data insights, and decision-making quality.">本專案的核心目標，是打造一個具備高度彈性、支援多國語言、並且能夠處理複雜、真實世界商業情境的 AI 解決方案，旨在提升企業的資訊處理效率、數據洞察力與決策品質。</p>
+            </div>
+
+            <h2 class="section-title" data-chinese="核心功能" data-english="Core Features">核心功能</h2>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <i class="feature-icon fas fa-question-circle"></i>
+                        <h3 class="feature-title" data-chinese="智慧型通用問答" data-english="Intelligent General Q&A">智慧型通用問答</h3>
+                    </div>
+                    <div class="feature-content">
+                        <p data-chinese="這是平台的核心入口。使用者可以像與真人對話一樣，提出任何問題。系統不僅能利用其龐大的通用知識庫來回答，更整合了 Google 即時搜尋，確保所有回覆都兼具深度與時效性。" data-english="This is the core entry point of the platform. Users can ask any question as if conversing with a real person. The system not only utilizes its vast general knowledge base to answer but also integrates Google real-time search, ensuring all responses are both in-depth and timely.">這是平台的核心入口。使用者可以像與真人對話一樣，提出任何問題。系統不僅能利用其龐大的通用知識庫來回答，更整合了 Google 即時搜尋，確保所有回覆都兼具深度與時效性。</p>
+                        <div class="unique-point">
+                            <strong data-chinese="獨特之處:" data-english="Unique Feature:">獨特之處:</strong> 
+                            <span data-chinese="最關鍵的創新在於其「智慧型檔案處理路由」。當使用者上傳檔案時，系統會自動判斷檔案類型並進行相應處理。" data-english="The most critical innovation is its 'Intelligent File Processing Routing'. When users upload files, the system automatically determines the file type and processes it accordingly.">最關鍵的創新在於其「智慧型檔案處理路由」。當使用者上傳檔案時，系統會自動判斷檔案類型並進行相應處理。</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <i class="feature-icon fas fa-book"></i>
+                        <h3 class="feature-title" data-chinese="企業級知識庫問答" data-english="Enterprise Knowledge Base Q&A">企業級知識庫問答</h3>
+                    </div>
+                    <div class="feature-content">
+                        <p data-chinese="平台提供了一個「知識庫管理」後台，企業可以上傳內部文件（例如：產品手冊、SOP、FAQ 文件等），建立一個專屬於企業的私有知識庫。" data-english="The platform provides a 'Knowledge Base Management' backend where enterprises can upload internal documents (e.g., product manuals, SOPs, FAQ documents, etc.) to create a private knowledge base exclusive to the enterprise.">平台提供了一個「知識庫管理」後台，企業可以上傳內部文件（例如：產品手冊、SOP、FAQ 文件等），建立一個專屬於企業的私有知識庫。</p>
+                        <div class="unique-point">
+                            <strong data-chinese="獨特之處:" data-english="Unique Feature:">獨特之處:</strong> 
+                            <span data-chinese="當使用者在這個功能中提問時，AI 的回答將嚴格限定在知識庫的內容範圍內，並自動產生「引用來源 (Citations)」，明確標示出每一條答案的出處。" data-english="When users ask questions within this feature, the AI's responses are strictly limited to the content of the knowledge base, and it automatically generates 'Citations', clearly indicating the source of each answer.">當使用者在這個功能中提問時，AI 的回答將嚴格限定在知識庫的內容範圍內，並自動產生「引用來源 (Citations)」，明確標示出每一條答案的出處。</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <i class="feature-icon fas fa-microphone"></i>
+                        <h3 class="feature-title" data-chinese="自動化會議記錄生成" data-english="Automated Meeting Summary">自動化會議記錄生成</h3>
+                    </div>
+                    <div class="feature-content">
+                        <p data-chinese="使用者僅需上傳會議的音訊檔案（支援 .mp3, .wav, .m4a 等格式），系統即可在短時間內，自動生成一份包含四個關鍵部分的、結構化的會議記錄。" data-english="Users simply need to upload the audio file of a meeting (supporting formats such as .mp3, .wav, .m4a, etc.), and the system can automatically generate a structured meeting summary including four key sections in a short time.">使用者僅需上傳會議的音訊檔案（支援 .mp3, .wav, .m4a 等格式），系統即可在短時間內，自動生成一份包含四個關鍵部分的、結構化的會議記錄。</p>
+                        <div class="unique-point">
+                            <strong data-chinese="獨特之處:" data-english="Unique Feature:">獨特之處:</strong> 
+                            <span data-chinese="採用了先進的「兩步驟 AI 處理流程」：先進行精準轉錄，再進行深度摘要，確保了結果的品質，也兼顧了處理效率與成本效益。" data-english="It adopts an advanced 'Two-step AI Processing Flow': first, accurate transcription, followed by in-depth summarization, ensuring result quality while balancing processing efficiency and cost-effectiveness.">採用了先進的「兩步驟 AI 處理流程」：先進行精準轉錄，再進行深度摘要，確保了結果的品質，也兼顧了處理效率與成本效益。</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <i class="feature-icon fas fa-volume-up"></i>
+                        <h3 class="feature-title" data-chinese="多國語言與風格化語音生成" data-english="Multilingual & Stylized Voice Generation">多國語言與風格化語音生成</h3>
+                    </div>
+                    <div class="feature-content">
+                        <p data-chinese="平台內建了文字轉語音 (TTS) 功能，可以將任何文字，轉換為自然流暢的人聲。" data-english="The platform has a built-in text-to-speech (TTS) function that can convert any text into natural, fluent human voice.">平台內建了文字轉語音 (TTS) 功能，可以將任何文字，轉換為自然流暢的人聲。</p>
+                        <div class="unique-point">
+                            <strong data-chinese="獨特之處:" data-english="Unique Feature:">獨特之處:</strong> 
+                            <span data-chinese="使用者可以自由選擇多種語言、性別，以及五種不同的語音風格（例如：專業、愉快、沉穩等），滿足各種不同的商業需求。" data-english="Users can freely choose from multiple languages, genders, and five different voice styles (e.g., professional, cheerful, calm, etc.) to meet various business needs.">使用者可以自由選擇多種語言、性別，以及五種不同的語音風格（例如：專業、愉快、沉穩等），滿足各種不同的商業需求。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2 class="section-title" data-chinese="技術架構" data-english="Technical Architecture">技術架構</h2>
+            
+            <div class="tech-stack">
+                <p data-chinese="EP AI Assistant 採用最先進的技術架構，確保系統高效、穩定且具備高度可維護性：" data-english="EP AI Assistant adopts the most advanced technical architecture, ensuring the system is efficient, stable, and highly maintainable:">EP AI Assistant 採用最先進的技術架構，確保系統高效、穩定且具備高度可維護性：</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <i class="tech-icon fab fa-react"></i>
+                        <div>
+                            <h3 data-chinese="前端技術" data-english="Frontend Technology">前端技術</h3>
+                            <p data-chinese="Next.js App Router, TypeScript, React, Tailwind CSS" data-english="Next.js App Router, TypeScript, React, Tailwind CSS">Next.js App Router, TypeScript, React, Tailwind CSS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <i class="tech-icon fas fa-brain"></i>
+                        <div>
+                            <h3 data-chinese="AI 核心" data-english="AI Core">AI 核心</h3>
+                            <p data-chinese="Genkit 框架, Google Gemini 模型 (gemini-2.5-pro, gemini-2.5-flash)" data-english="Genkit Framework, Google Gemini Models (gemini-2.5-pro, gemini-2.5-flash)">Genkit 框架, Google Gemini 模型 (gemini-2.5-pro, gemini-2.5-flash)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <i class="tech-icon fas fa-globe"></i>
+                        <div>
+                            <h3 data-chinese="多語言支援" data-english="Multilingual Support">多語言支援</h3>
+                            <p data-chinese="繁體中文、簡體中文、英文、越南文、高棉文、印尼文等" data-english="Traditional Chinese, Simplified Chinese, English, Vietnamese, Khmer, Indonesian, etc.">繁體中文、簡體中文、英文、越南文、高棉文、印尼文等</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <i class="tech-icon fas fa-cube"></i>
+                        <div>
+                            <h3 data-chinese="UI 組件" data-english="UI Components">UI 組件</h3>
+                            <p data-chinese="基於 ShadCN UI，確保設計一致性與現代感" data-english="Based on ShadCN UI, ensuring design consistency and modern feel">基於 ShadCN UI，確保設計一致性與現代感</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title" data-chinese="平台优势" data-english="Platform Advantages">平台优势</h2>
+            
+            <div class="platform-advantages">
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <i class="advantage-icon fas fa-laptop"></i>
+                        <h3 class="advantage-title" data-chinese="跨平台使用" data-english="Cross-Platform">跨平台使用</h3>
+                        <p data-chinese="无需安装，直接在浏览器中使用，完美支持桌面和移动设备，提供一致的用户体验。" data-english="No installation required, use directly in the browser, perfect support for desktop and mobile devices, providing a consistent user experience.">无需安装，直接在浏览器中使用，完美支持桌面和移动设备，提供一致的用户体验。</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <i class="advantage-icon fas fa-server"></i>
+                        <h3 class="advantage-title" data-chinese="全球CDN部署" data-english="Global CDN Deployment">全球CDN部署</h3>
+                        <p data-chinese="一键部署到Google全球CDN网络，为全球用户提供低延迟、高可用的顶级访问体验。" data-english="One-click deployment to Google's global CDN network, providing low-latency, highly available top-tier access experience for users worldwide.">一键部署到Google全球CDN网络，为全球用户提供低延迟、高可用的顶级访问体验。</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <i class="advantage-icon fas fa-shield-alt"></i>
+                        <h3 class="advantage-title" data-chinese="企业级安全" data-english="Enterprise Security">企业级安全</h3>
+                        <p data-chinese="依托Google Cloud安全体系，天生具备防御DDoS攻击、数据加密等企业级安全保障，确保业务数据安全。" data-english="Leveraging Google Cloud's security system, inherently equipped with enterprise-level security protections such as DDoS defense and data encryption, ensuring business data security.">依托Google Cloud安全体系，天生具备防御DDoS攻击、数据加密等企业级安全保障，确保业务数据安全。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title" data-chinese="未来发展" data-english="Future Development">未来发展</h2>
+            
+            <div class="future-roadmap">
+                <p data-chinese="EP AI Assistant 平台设计具有高度可扩展性，能够持续整合最新的AI技术和模型，确保平台始终保持技术领先地位：" data-english="The EP AI Assistant platform is designed with high scalability, capable of continuously integrating the latest AI technologies and models, ensuring the platform remains at the forefront of technology:">EP AI Assistant 平台设计具有高度可扩展性，能够持续整合最新的AI技术和模型，确保平台始终保持技术领先地位：</p>
+                
+                <div class="roadmap-items">
+                    <div class="roadmap-item">
+                        <i class="roadmap-icon fas fa-sync-alt"></i>
+                        <div>
+                            <h3 data-chinese="持续技术迭代" data-english="Continuous Technical Iteration">持续技术迭代</h3>
+                            <p data-chinese="平台架构支持无缝接入最新的AI模型和技术，确保始终使用最先进的解决方案。" data-english="The platform architecture supports seamless integration of the latest AI models and technologies, ensuring the use of the most advanced solutions.">平台架构支持无缝接入最新的AI模型和技术，确保始终使用最先进的解决方案。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-item">
+                        <i class="roadmap-icon fas fa-plug"></i>
+                        <div>
+                            <h3 data-chinese="扩展集成能力" data-english="Expanded Integration Capabilities">扩展集成能力</h3>
+                            <p data-chinese="未来将支持更多第三方服务和API集成，提供更丰富的企业应用场景支持。" data-english="Future versions will support more third-party services and API integrations, providing richer enterprise application scenario support.">未来将支持更多第三方服务和API集成，提供更丰富的企业应用场景支持。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-item">
+                        <i class="roadmap-icon fas fa-chart-line"></i>
+                        <div>
+                            <h3 data-chinese="性能优化" data-english="Performance Optimization">性能优化</h3>
+                            <p data-chinese="通过算法优化和架构改进，持续提升处理速度和质量，降低运营成本。" data-english="Through algorithm optimization and architectural improvements, continuously enhance processing speed and quality while reducing operational costs.">通过算法优化和架构改进，持续提升处理速度和质量，降低运营成本。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <div class="conclusion">
+                <p data-chinese="「EP AI Assistant」不僅僅是一個產品，更是一個可擴展、可客製化的AI基礎設施平台。我們通過整合多項先進技術，與大型語言模型（LLM）進行深度協同，構建了一個能夠處理複雜商業場景的智慧系統。平台設計具備高度靈活性，可持續接入最新的技術、工具與模型，確保系統能夠不斷迭代更新，始終保持技術前沿性。這為企業提供了極佳的平台可成長性與最優的解決方案，助力企業在AI時代保持競爭力。" data-english="EP AI Assistant is not just a product; it is a scalable, customizable AI infrastructure platform. By integrating multiple advanced technologies and deeply collaborating with large language models (LLMs), we have built an intelligent system capable of handling complex business scenarios. The platform is designed with high flexibility, allowing continuous integration of the latest technologies, tools, and models, ensuring the system can constantly iterate and remain at the technological forefront. This provides enterprises with excellent platform growth potential and optimal solutions, helping them maintain competitiveness in the AI era.">「EP AI Assistant」不僅僅是一個產品，更是一個可擴展、可客製化的AI基礎設施平台。我們通過整合多項先進技術，與大型語言模型（LLM）進行深度協同，構建了一個能夠處理複雜商業場景的智慧系統。平台設計具備高度靈活性，可持續接入最新的技術、工具與模型，確保系統能夠不斷迭代更新，始終保持技術前沿性。這為企業提供了極佳的平台可成長性與最優的解決方案，助力企業在AI時代保持競爭力。</p>
+                <p data-chinese="這個系統已經準備就緒，為任何期望導入AI技術的企業提供強大而可靠的支援。" data-english="This system is ready to provide powerful and reliable support for any enterprise looking to incorporate AI technology.">這個系統已經準備就緒，為任何期望導入AI技術的企業提供強大而可靠的支援。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-chinese="© 2023 EP AI Assistant - 企業級智慧型助理平台" data-english="© 2023 EP AI Assistant - Enterprise-grade Intelligent Assistant Platform">© 2023 EP AI Assistant - 企業級智慧型助理平台</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chineseBtn = document.getElementById('chinese-btn');
+            const englishBtn = document.getElementById('english-btn');
+            const body = document.body;
+            
+            // 切换语言函数
+            function switchLanguage(lang) {
+                // 更新按钮状态
+                if (lang === 'chinese') {
+                    chineseBtn.classList.add('active');
+                    englishBtn.classList.remove('active');
+                    body.classList.remove('english');
+                    body.classList.add('chinese');
+                } else {
+                    englishBtn.classList.add('active');
+                    chineseBtn.classList.remove('active');
+                    body.classList.remove('chinese');
+                    body.classList.add('english');
+                }
+                
+                // 获取所有带有数据属性的元素
+                const elements = document.querySelectorAll('[data-chinese], [data-english]');
+                
+                // 添加淡出效果
+                document.querySelectorAll('.intro, .tech-stack, .conclusion, .feature-card, .advantage-card, .future-roadmap').forEach(el => {
+                    el.style.opacity = '0.5';
+                });
+                
+                // 短暂延迟后更新文本
+                setTimeout(() => {
+                    elements.forEach(element => {
+                        if (lang === 'chinese') {
+                            if (element.hasAttribute('data-chinese')) {
+                                element.textContent = element.getAttribute('data-chinese');
+                            }
+                        } else {
+                            if (element.hasAttribute('data-english')) {
+                                element.textContent = element.getAttribute('data-english');
+                            }
+                        }
+                    });
+                    
+                    // 添加淡入效果
+                    document.querySelectorAll('.intro, .tech-stack, .conclusion, .feature-card, .advantage-card, .future-roadmap').forEach(el => {
+                        el.style.transition = 'opacity 0.5s ease';
+                        el.style.opacity = '1';
+                    });
+                }, 300);
+            }
+            
+            // 添加按钮点击事件
+            chineseBtn.addEventListener('click', () => switchLanguage('chinese'));
+            englishBtn.addEventListener('click', () => switchLanguage('english'));
+            
+            // 初始化页面为中文
+            switchLanguage('chinese');
+        });
+    </script>
+</body>
+</html>
